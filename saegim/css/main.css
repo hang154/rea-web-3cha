@@ -1,0 +1,88 @@
+/* 새김스튜디오 — 포트폴리오용 가상 출판·편집 디자인 스튜디오. 좌표 캔버스(원본 실측)용 바탕 규칙. 원본 CSS·클래스명은 쓰지 않았다. */
+:root{--brand:#9D174D;--ink:#1c1418;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--ext:0px;--k:1}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+main{display:block;position:relative}
+.gs{position:relative;display:block;overflow-x:clip;overflow-y:visible}
+.gc{position:absolute;top:0;left:50%;transform:scale(var(--k));transform-origin:50% 0}
+.gp,.gl{position:absolute}
+div.gp{pointer-events:none}
+.gp.fb{left:calc(-1 * var(--ext)) !important;width:calc(100% + 2 * var(--ext)) !important}
+.gl{white-space:nowrap;line-height:1.193;z-index:3;font-kerning:normal;word-break:keep-all}
+a.gl{cursor:pointer}
+a.gl:hover{opacity:.78}
+.gl[data-btn]{cursor:pointer}
+.gimg img{display:block;width:100%;height:100%;border-radius:inherit}
+.gsv svg{display:block;width:100%;height:100%}
+.glogo svg,.lmk svg{display:block;width:100%;height:100%}
+.lmk{display:block;width:100%;height:100%}
+.gptn{display:flex;align-items:center;justify-content:center;background:#f3eef0;border-radius:6px;color:#6b5a61}
+.ptn{white-space:nowrap;font-weight:600;letter-spacing:-.01em}
+.ginp input,.ginp textarea{width:100%;height:100%;border:0;background:transparent;font:inherit;padding:0 12px;outline:none;color:inherit}
+.gp i{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ginp{pointer-events:auto}
+/* ── 머리글(원본 실측 값으로 새로 짬: hdrbuild.py 주석) ── */
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;pointer-events:none}
+.hbar{padding:0;transition:padding .7s cubic-bezier(.22,1,.36,1) .1s}
+.hin{position:relative;height:80px;pointer-events:auto;border-radius:0;transition:height .7s cubic-bezier(.22,1,.36,1) .1s,border-radius .7s cubic-bezier(.22,1,.36,1) .1s,background-color .7s .1s,box-shadow .7s .1s;background:rgba(255,255,255,0)}
+.hd.sc .hbar{padding:16px 72px 0}
+.hd.sc .hin{height:70px;border-radius:35px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(28,20,24,.06),0 10px 30px rgba(28,20,24,.08)}
+.hlogo{position:absolute;left:24px;top:16.5px;width:119.1px;height:47px;transition:all .7s cubic-bezier(.22,1,.36,1) .1s}
+.hlogo>svg{display:block;width:100%;height:100%;transition:opacity .35s .1s}
+.hmk{position:absolute;left:0;top:0;width:42px;height:42px;opacity:0;color:#9D174D;transition:opacity .35s .1s}
+.hmk svg{width:100%;height:100%}
+.hd.sc .hlogo{left:24px;top:14px;width:59.9px;height:42px}
+.hd.sc .hlogo>svg{opacity:0}.hd.sc .hmk{opacity:1}
+.hnav{position:absolute;top:0;height:100%;display:flex;align-items:center;gap:0;left:50%;transform:translateX(-50%);white-space:nowrap}
+.hn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0;margin:0 15px;border:0;background:none;font:inherit;font-size:15px;color:rgba(28,20,24,.65);cursor:pointer;position:relative}
+.hn:first-child{margin-left:0}.hn:last-child{margin-right:0}
+.hn svg{width:14px;height:14px;transition:transform .3s}
+.hn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hn[aria-expanded="true"],.hn.on,.hn:hover{color:#1c1418}
+.hn[aria-expanded="true"]::after,.hn.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#9D174D;border-radius:2px}
+.hlang{position:absolute;top:23px;right:199.6px;width:86px;height:34px;border-radius:9999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(28,20,24,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;padding:0 3px;font-size:14px;font-weight:500;transition:top .7s cubic-bezier(.22,1,.36,1) .1s,right .7s cubic-bezier(.22,1,.36,1) .1s}
+.hlang i{position:absolute;left:3px;top:3px;width:40px;height:28px;border-radius:9999px;background:rgba(157,23,77,.1);box-shadow:inset 0 0 0 1px rgba(157,23,77,.25)}
+.hlang span{position:relative;width:40px;text-align:center;color:#6b7280}.hlang span[aria-current]{color:#9D174D}
+.hcta{position:absolute;top:18px;right:24px;width:163.6px;height:44px;border-radius:9999px;border:0;background:#9D174D;color:#faf7f8;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:all .7s cubic-bezier(.22,1,.36,1) .1s,background-color .2s}
+.hcta:hover{background:#86133f}
+.hd.sc .hcta{top:15px;width:131.6px;height:40px}
+.hd.sc .hlang{top:18px;right:167.6px}
+.hmb{display:none;position:absolute;top:16px;right:24px;width:48px;height:48px;border:0;border-radius:9999px;background:none;cursor:pointer}
+.hmb span{position:absolute;left:12px;width:24px;height:2px;background:#1f1a1c;transition:transform .3s,top .3s,width .3s,left .3s}
+.hmb span:first-child{top:19px}.hmb span:last-child{top:27px}
+.hd.sc .hmb{top:11px}
+.hd.sc .hmb span{left:14px;width:20px;height:1.5px}.hd.sc .hmb span:first-child{top:19.3px}.hd.sc .hmb span:last-child{top:27.3px}
+.hmb[aria-expanded="true"] span:first-child{top:23px;transform:rotate(45deg)}.hmb[aria-expanded="true"] span:last-child{top:23px;transform:rotate(-45deg)}
+@media (min-width:1024px) and (max-width:1279px){.hn{font-size:14px;margin:0 14px}.hd.sc .hbar{padding:16px 32px 0}.hnav{left:min(50%,calc(100% - 285.6px - 26px - 240.3px))}}
+@media (max-width:1023px){.hnav,.hlang{display:none}.hmb{display:block}.hcta{right:84px}.hd.sc .hbar{padding:16px 24px 0}.hd.sc .hcta{right:84px}}
+@media (max-width:639px){.hcta{display:none}}
+.hpanel{position:fixed;left:0;right:0;top:80px;height:0;pointer-events:auto;clip-path:inset(0 0 100% 0);transition:clip-path .3s cubic-bezier(.22,1,.36,1)}
+.hpanel.on{clip-path:inset(0)}
+.hpanel .gp,.hpanel .gl{position:absolute}
+.hdim{position:fixed;inset:0;z-index:55;background:rgba(28,20,24,.28);opacity:0;transition:opacity .3s}
+.hdim.on{opacity:1}
+.hmm{position:fixed;inset:0;z-index:58;background:#fff;opacity:0;transition:opacity .22s cubic-bezier(.22,1,.36,1)}
+.hmm.on{opacity:1}
+.hmm .gl,.hpanel .gl{pointer-events:auto}
+/* 대화 틀(원본 자리·크기, 동작하지 않음): 오른쪽·아래 24(모바일 16), 카드 344, 둥근 단추 56 */
+.chatw{position:fixed;right:24px;bottom:24px;z-index:50;width:412px;height:151px;pointer-events:none}
+.chc{position:absolute;left:0;bottom:8px;width:344px;padding:17px 17px 16px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(28,20,24,.06),0 12px 32px rgba(28,20,24,.12);pointer-events:auto;transition:opacity .3s,transform .3s}
+.chatw.x .chc{opacity:0;transform:translateY(8px);pointer-events:none}
+.cht{margin:0 0 5px;font-size:12px;color:#6b5a61}.cht b{font-weight:600;color:#1c1418}
+.chm{margin:0 0 14px;font-size:15px;line-height:19px;color:#1c1418;padding-right:20px}
+.chb{display:flex;gap:8px}.chb button{height:36px;padding:0 16px;border:0;border-radius:9999px;background:rgba(157,23,77,.08);color:#9D174D;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.chx{position:absolute;right:14px;top:14px;width:16px;height:16px;padding:0;border:0;background:none;color:#6b5a61;cursor:pointer}.chx svg{width:100%;height:100%}
+.chbub{position:absolute;right:0;bottom:0;width:56px;height:56px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 20px rgba(28,20,24,.18);padding:12px;color:#9D174D;pointer-events:auto;cursor:pointer}
+.chbub span,.chbub svg{display:block;width:100%;height:100%}
+@media (max-width:767px){.chatw{right:16px;bottom:16px;width:344px;height:211px}.chc{bottom:68px}}
+.demo{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center}
+.demo[hidden]{display:none}
+.dmb{position:absolute;inset:0;background:rgba(28,20,24,.45)}
+.dmp{position:relative;width:min(560px,calc(100% - 32px));padding:32px;background:#fff;border-radius:20px}
+.dmp h2{margin:0 0 8px;font-size:24px;font-weight:600}.dmp p{margin:0 0 20px;color:#6b5a61;font-size:15px;line-height:1.6}
+.dmg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.dmg span{display:flex;align-items:center;justify-content:center;height:120px;border:1px dashed #d8cdd2;border-radius:12px;color:#8a7880;font-size:14px}
+.dmp>button{height:44px;padding:0 24px;border:0;border-radius:9999px;background:#9D174D;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.dmx{position:absolute;right:16px;top:12px;width:32px;height:32px;border:0;background:none;font-size:24px;line-height:1;color:#6b5a61;cursor:pointer}
